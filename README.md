@@ -2,21 +2,28 @@
 
 **Data Communications (1502340)** Project @ University of Sharjah.
 
-**Instructor:** Muhammad Faizan Mysorewala <mmysorewala@sharjah.ac.ae>
+**Instructor:** Muhammad Faizan Mysorewala [mmysorewala@sharjah.ac.ae](mailto:mmysorewala@sharjah.ac.ae)
 
 Our project implements an end-to-end **Frequency Division Multiplexing (FDM)** communication system in MATLAB. We transmit three independent binary streams using BPSK modulation, combine them into a shared signal, introduce noise and multipath propagation, and recover the original data at the receiver.
 
 We use an equivalent intermediate-frequency (IF) representation of our assigned 5 MHz RF allocation in the 5G NR n78 band. Through six experiments and a bonus investigation, we examine bandwidth, signal distortion, bit error rate (BER), intersymbol interference (ISI), and inter-carrier interference (ICI).
 
+## Project Deliverables
+
+- [Technical Report (PDF)](report/Technical%20Report.pdf) — final eight-page report.
+- [Presentation (HTML)](presentation/index.html) — interactive presentation covering the five project phases.
+
+The MATLAB source, generated results, report and presentation are included in the project folder. Download or clone the repository before opening the presentation so it can access the MATLAB figures in `results/`.
+
 ## Group Members & Contributions
 
 | Member | Student ID | Contribution |
 | --- | --- | --- |
-| Mohammad Hajjiri | U24100182 | TBD |
-| Mohammad Barbuor | U24103179 | TBD |
-| Omar Khuffash | U23104116 | TBD |
-| Omar Mustafa | U24103051 | TBD |
-| Ahmed Alblooshi | U23201434 | TBD |
+| Mohammad Hajjiri | U24100182 | BER and performance analysis |
+| Mohammad Barbuor | U24103179 | Transmitter and FDM implementation |
+| Omar Khuffash | U23104116 | System architecture and allocation |
+| Omar Mustafa | U24103051 | Channel and receiver implementation |
+| Ahmed Alblooshi | U23201434 | End-to-end bit recovery |
 
 ## Input, Output & Method
 
@@ -91,7 +98,9 @@ data-communications/
 ├── experiments/
 ├── results/
 ├── report/
+│   └── Technical Report.pdf
 ├── presentation/
+│   └── index.html
 ├── .gitignore
 └── README.md
 ```
@@ -103,18 +112,32 @@ data-communications/
 | `functions/` | Transmitter, channel, receiver, pulse shaping, spectral analysis and plotting helpers. |
 | `experiments/` | Six mandatory experiments and the bonus. |
 | `results/` | Automatically generated figures, measurements and recovered data. |
-| `report/` | Technical report materials. |
-| `presentation/` | Presentation materials. |
+| `report/` | Final technical report (PDF). |
+| `presentation/` | Interactive HTML presentation using the saved MATLAB results. |
 
 ## Getting Started
 
-**Requirements:** MATLAB R2019b or later recommended. No additional toolboxes are required.
+**Requirements:** MATLAB R2025a or later. No additional toolboxes are required. The figure-export helper uses the [`theme`](https://www.mathworks.com/help/matlab/ref/theme.html) function, introduced in R2025a.
 
 1. Open the `data-communications` directory in MATLAB.
 2. Run the following command in the Command Window: `main`.
 3. Open `results/` to view the generated figures and numerical measurements.
 
 The ideal-channel check runs first, followed by all six experiments and the bonus. The million-bit BER sweeps may take longer than the other experiments. Running `main` again regenerates the outputs using the same random seeds.
+
+## Key Results
+
+| Measurement | Result |
+| --- | --- |
+| Total raw throughput | 1.5 Mbps |
+| Ideal-channel bit errors | 0 across all three streams |
+| Measured combined 99% occupied bandwidth | 2.9396 MHz |
+| Nominal combined bandwidth | 3.075 MHz within the assigned 5 MHz channel |
+| Nominal overlap at 0.6 MHz carrier spacing | 0.075 MHz |
+| Overall BER at 8 dB (AWGN only, Experiment 6) | 0.00814% |
+| Overall BER at 8 dB (AWGN + multipath, Experiment 6) | 2.60417% |
+
+The results show that RRC pulse shaping reduces occupied bandwidth, the three streams fit within the assigned RF allocation, and multipath and tighter carrier spacing can reduce receiver performance. This is an educational equivalent-IF FDM model, not a complete 5G NR implementation.
 
 ## Generated Results
 
@@ -144,4 +167,4 @@ Our simulation exports **PNG** figures for viewing and reporting, editable **FIG
   - 3GPP TS 38.101-1.
   - 3GPP TS 38.104.
 
-We used ChatGPT for assistance with MATLAB implementation, code organization and numerical cross-checks.
+We used ChatGPT for assistance with MATLAB implementation, code organization, numerical cross-checks, and report and presentation preparation.
