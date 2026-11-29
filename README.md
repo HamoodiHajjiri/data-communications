@@ -11,9 +11,9 @@ We use an equivalent intermediate-frequency (IF) representation of our assigned 
 ## Project Deliverables
 
 - [Technical Report (PDF)](report/Technical%20Report.pdf) — final eight-page report.
-- [Presentation (HTML)](presentation/index.html) — interactive presentation covering the five project phases.
+- [Presentation (PDF)](presentation/Presentation.pdf) — presentation covering the five project phases.
 
-The MATLAB source, generated results, report and presentation are included in the project folder. Download or clone the repository before opening the presentation so it can access the MATLAB figures in `results/`.
+The MATLAB source, generated results, report and presentation are included in the project folder.
 
 ## Group Members & Contributions
 
@@ -100,7 +100,7 @@ data-communications/
 ├── report/
 │   └── Technical Report.pdf
 ├── presentation/
-│   └── index.html
+│   └── Presentation.pdf
 ├── .gitignore
 └── README.md
 ```
@@ -113,11 +113,11 @@ data-communications/
 | `experiments/` | Six mandatory experiments and the bonus. |
 | `results/` | Automatically generated figures, measurements and recovered data. |
 | `report/` | Final technical report (PDF). |
-| `presentation/` | Interactive HTML presentation using the saved MATLAB results. |
+| `presentation/` | Final project presentation (PDF). |
 
 ## Getting Started
 
-**Requirements:** MATLAB R2025a or later. No additional toolboxes are required. The figure-export helper uses the [`theme`](https://www.mathworks.com/help/matlab/ref/theme.html) function, introduced in R2025a.
+**Requirements:** MATLAB R2025a or later. No additional toolboxes are required. The figure-export helper uses the [`theme`](https://www.mathworks.com/help/matlab/ref/theme%2Ehtml) function, introduced in R2025a.
 
 1. Open the `data-communications` directory in MATLAB.
 2. Run the following command in the Command Window: `main`.
